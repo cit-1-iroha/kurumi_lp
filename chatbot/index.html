@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>くるみチャットボット｜コード不要でWebサイトに貼れる案内チャットボット作成ツール</title>
+  <meta name="description" content="くるみチャットボットは、コードを書かずにルールベースの案内用チャットボットをGUIで作成・保存し、Webサイトへ貼り付けるだけのHTMLソースを出力できるChrome拡張機能です。サーバー・AI API・アカウント登録不要。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="くるみチャットボット｜コード不要でWebサイトに貼れる案内チャットボット作成ツール">
+  <meta property="og:description" content="サーバー・AI・アカウント登録不要。選択肢式の案内チャットボットをChrome拡張機能のGUIで組み立て、HTMLへ貼り付けるだけのソースを出力できます。">
+  <meta property="og:image" content="../images/kurumi-mascot.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#093353">
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <link rel="apple-touch-icon" href="../images/favicon.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="くるみソリューション トップへ">
+        <img src="../images/icon_sec.png" alt="" width="40" height="40" class="brand-logo">
+        <span class="brand-text">
+          <strong class="brand-name">くるみソリューション</strong>
+          <span class="brand-sub">くるみチャットボット</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="メインナビゲーション">
+        <ul class="nav-list">
+          <li><a href="#benefits">選ばれる理由</a></li>
+          <li><a href="#demo">体験デモ</a></li>
+          <li><a href="#features">主な機能</a></li>
+          <li><a href="#steps">導入手順</a></li>
+          <li><a href="#specs">仕様・動作環境</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+        </ul>
+        <button class="btn btn-navy nav-cta" type="button" data-open-live-bot>実機チャットを試す</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <nav class="container breadcrumb" aria-label="パンくずリスト">
+      <a href="../index.html">くるみソリューション</a>
+      <span aria-hidden="true">／</span>
+      <span aria-current="page">くるみチャットボット</span>
+    </nav>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">
+            コードを触らず、<br>
+            サイトに<span class="highlight">貼るだけ</span>の<br>
+            案内チャットボット。
+          </h1>
+          <p class="hero-lead"><strong>くるみチャットボット</strong>は、選択肢と回答をつないで会話を作るChrome拡張機能です。</p>
+          <div class="hero-actions">
+            <a class="btn btn-navy btn-lg" href="https://chromewebstore.google.com/detail/%E3%81%8F%E3%82%8B%E3%81%BF%E3%83%81%E3%83%A3%E3%83%83%E3%83%88%E3%83%9C%E3%83%83%E3%83%88/panaebpiblmgodiljegibdbhiabdllkf" target="_blank" rel="noopener noreferrer">
+              Chrome ウェブストアで追加
+            </a>
+            <button class="btn btn-yellow btn-lg" type="button" data-open-live-bot>
+              このページで動作を試す
+            </button>
+          </div>
+          <p class="hero-subaction"><a class="inline-link" href="#steps">導入4ステップを見る ↓</a></p>
+        </div>
+
+        <div class="hero-visual" aria-label="くるみチャットボットの画面イメージ">
+          <div class="hero-stage">
+            <div class="editor-mockup" aria-hidden="true">
+              <div class="mockup-bar">
+                <span class="mockup-dots"><i></i><i></i><i></i></span>
+                <span class="mockup-title">くるみチャットボット 管理画面</span>
+                <span class="mockup-badge">自動保存済み</span>
+              </div>
+              <div class="mockup-canvas">
+                <svg class="mockup-lines" viewBox="0 0 360 220" preserveAspectRatio="none">
+                  <path d="M 145 58 C 185 58, 185 45, 215 45" />
+                  <path d="M 145 86 C 185 86, 185 135, 215 135" />
+                </svg>
+                <div class="flow-node start">
+                  <div class="flow-node-head">開始：最初の案内</div>
+                  <div class="flow-node-body">どのようなことをお知りになりたいですか？</div>
+                  <div class="flow-choice">料金について</div>
+                  <div class="flow-choice">導入の流れ</div>
+                </div>
+                <div class="flow-node target top">
+                  <div class="flow-node-head">料金案内</div>
+                  <div class="flow-node-body">サーバー・月額費用なしでご利用いただけます。</div>
+                </div>
+                <div class="flow-node target bottom">
+                  <div class="flow-node-head">導入手順</div>
+                  <div class="flow-node-body">出力したHTMLを &lt;/body&gt; 直前に貼り付けます。</div>
+                </div>
+              </div>
+              <div class="mockup-footer">
+                <span>10ノード構成 ・ エラー 0件</span>
+                <span class="mockup-export-chip">HTMLソース出力</span>
+              </div>
+            </div>
+
+            <div class="mascot-card">
+              <img src="../images/kurumi-mascot.png" alt="くるみチャットボットのマスコットキャラクター「くるみ」" width="220" height="220" class="mascot-img">
+              <div class="mascot-bubble">
+                チャットで質問してね！
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits / Why Rule-based -->
+    <section class="section section-cream" id="benefits">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">選ばれる理由</h2>
+        </div>
+
+        <div class="cards-grid cols-3">
+          <article class="card benefit-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M9 12l2 2 4-4"/>
+                <path d="M12 3l8 4v5c0 5.25-3.4 9.74-8 11-4.6-1.26-8-5.75-8-11V7l8-4z"/>
+              </svg>
+            </div>
+            <h3>回答を自分で決める</h3>
+            <p>選んだ項目に応じて、登録した回答を表示します。</p>
+          </article>
+
+          <article class="card benefit-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="4" width="18" height="14" rx="2"/>
+                <path d="M8 20h8M12 18v2M8 9l3 2-3 2M13 13h3"/>
+              </svg>
+            </div>
+            <h3>ブラウザで作成</h3>
+            <p>サーバー契約もアカウント登録も不要です。</p>
+          </article>
+
+          <article class="card benefit-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="4" y="4" width="7" height="7" rx="1.5"/>
+                <rect x="13" y="4" width="7" height="7" rx="1.5"/>
+                <rect x="4" y="13" width="7" height="7" rx="1.5"/>
+                <path d="M13 16.5h7M16.5 13v7"/>
+              </svg>
+            </div>
+            <h3>サイトのデザインを保つ</h3>
+            <p>Shadow DOMでチャットのスタイルを分離します。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Playground -->
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">体験デモ</h2>
+        </div>
+
+        <div class="demo-layout">
+          <form class="demo-controls card" id="demo-controls" onsubmit="return false;">
+            <div class="control-group">
+              <label class="control-label" for="demo-title">チャットタイトル</label>
+              <input class="control-input" id="demo-title" type="text" maxlength="80" value="くるみ案内チャット">
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="demo-subtitle">サブタイトル（空欄で非表示）</label>
+              <input class="control-input" id="demo-subtitle" type="text" maxlength="120" value="使い方と仕様">
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">メインカラー</span>
+              <div class="swatch-row" role="group" aria-label="メインカラーの選択">
+                <button type="button" class="swatch is-active" data-color="#00a2dc" data-text="#ffffff" style="--sw:#00a2dc" aria-label="標準ブルー (#00a2dc)">標準ブルー</button>
+                <button type="button" class="swatch" data-color="#093353" data-text="#ffffff" style="--sw:#093353" aria-label="ネイビー (#093353)">ネイビー</button>
+                <button type="button" class="swatch" data-color="#1f2a30" data-text="#ffffff" style="--sw:#1f2a30" aria-label="ブラック (#1f2a30)">ブラック</button>
+                <button type="button" class="swatch" data-color="#17692f" data-text="#ffffff" style="--sw:#17692f" aria-label="グリーン (#17692f)">グリーン</button>
+              </div>
+            </div>
+
+            <div class="control-row-2">
+              <div class="control-group">
+                <span class="control-label">表示位置</span>
+                <div class="segmented" role="group" aria-label="表示位置">
+                  <button type="button" class="seg-btn is-active" data-pos="right" aria-pressed="true">右下</button>
+                  <button type="button" class="seg-btn" data-pos="left" aria-pressed="false">左下</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <span class="control-label">案内ボックス</span>
+                <div class="segmented" role="group" aria-label="案内ボックスの表示">
+                  <button type="button" class="seg-btn is-active" data-teaser="true" aria-pressed="true">表示する</button>
+                  <button type="button" class="seg-btn" data-teaser="false" aria-pressed="false">非表示</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">プレビュー確認モード（返信速度）</span>
+              <div class="segmented" role="group" aria-label="返信速度">
+                <button type="button" class="seg-btn is-active" data-instant="false" aria-pressed="true">通常（入力中…表示）</button>
+                <button type="button" class="seg-btn" data-instant="true" aria-pressed="false">待ち時間省略</button>
+              </div>
+            </div>
+
+            <div class="demo-actions">
+              <button class="btn btn-navy btn-block" type="button" data-open-live-bot>
+                チャットを開く
+              </button>
+              <button class="btn btn-outline-navy btn-block" type="button" id="demo-reset-btn">
+                初期設定に戻す
+              </button>
+            </div>
+          </form>
+
+          <div class="demo-preview-panel">
+            <div class="code-card">
+              <div class="code-card-head">
+                <span class="code-filename">chatbot-embed.html（出力ソースのイメージ）</span>
+                <button class="btn-copy" type="button" id="copy-sample-btn">サンプルをコピー</button>
+              </div>
+              <pre class="code-block"><code id="live-config-preview"></code></pre>
+              <p class="code-note">実際の出力にはチャットの動作コードも含まれます。</p>
+            </div>
+            <div class="demo-mascot-tip">
+              <img src="../images/kurumi-smile.png" alt="笑顔のくるみ" width="84" height="84" class="demo-mascot-img">
+              <div class="demo-mascot-bubble">
+                好きな色で試してね！
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section section-beige" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">主な機能</h2>
+        </div>
+
+        <div class="cards-grid cols-3">
+          <article class="card feature-card">
+            <span class="feature-tag">F01 / F02</span>
+            <h3>会話フローの編集</h3>
+            <p>カードを並べ、選択肢から次の回答へつなぎます。</p>
+          </article>
+
+          <article class="card feature-card">
+            <span class="feature-tag">F03 / F04</span>
+            <h3>回答の書式</h3>
+            <p>吹き出しを分け、太字やリンクを加えられます。</p>
+          </article>
+
+          <article class="card feature-card">
+            <span class="feature-tag">F06 / F07</span>
+            <h3>色と返信速度</h3>
+            <p>文字と背景のコントラストをチェック。返信の待ち時間も設定できます。</p>
+          </article>
+
+          <article class="card feature-card">
+            <span class="feature-tag">F08 / F10</span>
+            <h3>フローの検証</h3>
+            <p>不正なURLや接続先のない選択肢を検出します。</p>
+          </article>
+
+          <article class="card feature-card">
+            <span class="feature-tag">F09</span>
+            <h3>自動保存</h3>
+            <p>変更は800ミリ秒後にブラウザへ保存されます。</p>
+          </article>
+
+          <article class="card feature-card">
+            <span class="feature-tag">F11</span>
+            <h3>HTML出力</h3>
+            <p>埋め込み用と動作確認用のHTMLを書き出します。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="section" id="steps">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">導入手順</h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-num">STEP 01</span>
+            <h3>拡張機能を追加</h3>
+            <p><a class="inline-link" href="https://chromewebstore.google.com/detail/%E3%81%8F%E3%82%8B%E3%81%BF%E3%83%81%E3%83%A3%E3%83%83%E3%83%88%E3%83%9C%E3%83%83%E3%83%88/panaebpiblmgodiljegibdbhiabdllkf" target="_blank" rel="noopener noreferrer">Chrome ウェブストア</a>から追加し、新規またはサンプルで始めます。</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">STEP 02</span>
+            <h3>会話を作る</h3>
+            <p>回答を入力し、選択肢ごとに次の回答を指定します。</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">STEP 03</span>
+            <h3>動作を確認</h3>
+            <p>PC・スマホの表示と分岐を確認し、エラーを修正します。</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">STEP 04</span>
+            <h3>サイトに設置</h3>
+            <p>コードを <code>&lt;/body&gt;</code> の直前か、CMSのスクリプト欄に貼ります。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Technical Specs & Scope -->
+    <section class="section section-cream" id="specs">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">仕様・動作環境</h2>
+        </div>
+
+        <div class="specs-layout">
+          <div class="card spec-table-wrap">
+            <h3 class="spec-heading spec-heading-icon">
+              <img src="../images/kurumi_cahtbot_icon.png" alt="" width="28" height="28" class="spec-badge-icon">
+              <span>システム・出力仕様</span>
+            </h3>
+            <table class="spec-table">
+              <tbody>
+                <tr>
+                  <th scope="row">会話方式</th>
+                  <td>選択肢によるルールベース遷移（循環フロー対応・1会話最大1000遷移）</td>
+                </tr>
+                <tr>
+                  <th scope="row">作成側の動作環境</th>
+                  <td>Chrome拡張機能（Manifest V3 / 権限は <code>storage</code> のみ）</td>
+                </tr>
+                <tr>
+                  <th scope="row">訪問者側の動作環境</th>
+                  <td>Chrome / Edge / Safari / Firefox 安定版・スマートフォン対応（拡張機能不要）</td>
+                </tr>
+                <tr>
+                  <th scope="row">CSS分離・表示設計</th>
+                  <td>Shadow DOM・角丸8px・標準幅340px / 最大高さ460px・キーボード＆ARIA対応</td>
+                </tr>
+                <tr>
+                  <th scope="row">データ保存・移行</th>
+                  <td><code>chrome.storage.local</code> 自動保存 ＋ 単体/一括JSONエクスポート・インポート</td>
+                </tr>
+                <tr>
+                  <th scope="row">プロジェクト上限目安</th>
+                  <td>1ボット最大100ノード / 1ノード最大10吹き出し（各2000文字）・10選択肢</td>
+                </tr>
+                <tr>
+                  <th scope="row">プライバシー・通信</th>
+                  <td>ボット自身はCookie・localStorage・外部通信を使用せず、個人情報も収集しません</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card scope-card">
+            <h3 class="spec-heading">初期版の対象外</h3>
+            <ul class="scope-list">
+              <li>有人チャット</li>
+              <li>自由入力テキストへの自動応答・生成AI連携</li>
+              <li>会話ログの収集・管理者通知・アクセス解析</li>
+              <li>クラウド同期・複数人での共同編集・課金機能</li>
+              <li>Googleフォーム取り込み・スプレッドシート保存</li>
+              <li>任意のHTML / CSS / JavaScriptの直接入力</li>
+            </ul>
+            <p>インラインスクリプトを制限するサイトは、CSPの調整が必要です。</p>
+            <div class="scope-note-mascot">
+              <img src="../images/kurumi-surprised.png" alt="注意を呼びかけるくるみ" width="76" height="76" class="scope-mascot-img">
+              <div class="mascot-bubble">回答は公開されます。個人情報やAPIキーは入力しないでね。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container container-narrow">
+        <div class="section-head">
+          <h2 class="section-title">よくある質問</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>
+              <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a1">
+                <span>訪問者にも拡張機能が必要ですか？</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a1" hidden>
+              <p>不要です。ブラウザだけで利用できます。</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a2">
+                <span>AIの利用料はかかりますか？</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a2" hidden>
+              <p>かかりません。生成AIを使用しません。</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a3">
+                <span>公開前に何を確認しますか？</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a3" hidden>
+              <p>設置先でチャットを開き、表示位置と選択肢の行き先を確認してください。</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a4">
+                <span>会話履歴はいつ消えますか？</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a4" hidden>
+              <p>ページを再読み込みするか、タブを閉じると消えます。</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a5">
+                <span>公開後の回答を更新するには？</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a5" hidden>
+              <p>拡張機能で編集し、設置済みのコードを差し替えます。</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a6">
+                <span>別のPCに移せますか？</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id="faq-a6" hidden>
+              <p>プロジェクトをJSONで書き出し、移行先の拡張機能に読み込みます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section-cta">
+      <div class="container cta-box">
+        <img src="../images/kurumi-wink.png" alt="ウインクして手を振るくるみ" width="104" height="104" class="cta-mascot">
+        <div class="cta-copy">
+          <h2>くるみチャットボットを使う</h2>
+        </div>
+        <div class="cta-action">
+          <a class="btn btn-yellow btn-lg" href="https://chromewebstore.google.com/detail/%E3%81%8F%E3%82%8B%E3%81%BF%E3%83%81%E3%83%A3%E3%83%83%E3%83%88%E3%83%9C%E3%83%83%E3%83%88/panaebpiblmgodiljegibdbhiabdllkf" target="_blank" rel="noopener noreferrer">
+            Chrome ウェブストアで追加
+          </a>
+          <button class="btn btn-outline-light btn-lg" type="button" data-open-live-bot>
+            デモを開く
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="../images/icon_sec.png" alt="" width="34" height="34">
+        <div>
+          <strong>くるみチャットボット</strong>
+          <p>Webサイト埋め込み用ルールベースチャットボット作成ツール</p>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="フッターナビゲーション">
+        <a href="../index.html">くるみソリューション トップ</a>
+        <a href="#benefits">選ばれる理由</a>
+        <a href="#demo">体験デモ</a>
+        <a href="#features">主な機能</a>
+        <a href="#steps">導入手順</a>
+        <a href="#specs">仕様・動作環境</a>
+        <a href="#faq">よくある質問</a>
+        <a href="https://chromewebstore.google.com/detail/%E3%81%8F%E3%82%8B%E3%81%BF%E3%83%81%E3%83%A3%E3%83%83%E3%83%88%E3%83%9C%E3%83%83%E3%83%88/panaebpiblmgodiljegibdbhiabdllkf" target="_blank" rel="noopener noreferrer">Chrome ウェブストア</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>本サービスページは外部トラッキング・Cookieを使用せずに動作しています。</p>
+      <p>&copy; 2026 くるみチャットボット</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
