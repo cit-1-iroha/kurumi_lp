@@ -1311,6 +1311,7 @@ code {
 .solution-services { padding-block: clamp(36px, 5vw, 72px); }
 .solution-services h2 { color: var(--navy); margin: 0 0 20px; }
 .solution-product { display: grid; grid-template-columns: 30% 1fr; border: 1px solid var(--line); }
+.solution-product + .solution-product { margin-top: 24px; }
 .solution-art { display: grid; place-items: center; background: var(--cream); padding: 20px; }
 .solution-details { padding: clamp(22px, 4vw, 52px); }
 .solution-category { color: var(--cyan-dark); font-size: 14px; font-weight: 700; margin: 0 0 6px; }
